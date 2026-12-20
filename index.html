@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Evita que Google muestre los datos del conductor en búsquedas -->
+    <meta name="robots" content="noindex, nofollow">
+    <title>Documentación Vehicular - Control NFC</title>
+    <style>
+        /* Estilos generales */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            color: #1c1e21;
+            display: flex;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        /* Contenedor principal tipo tarjeta */
+        .container {
+            width: 100%;
+            max-width: 450px;
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        /* Encabezado verde institucional */
+        .header {
+            background-color: #0b5d3b;
+            color: #ffffff;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        /* Sección de datos rápidos */
+        .info-box {
+            padding: 18px 20px;
+            background-color: #f8faf9;
+            border-bottom: 1px solid #e1e8e4;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .driver-info h2 {
+            font-size: 16px;
+            color: #1c1e21;
+            margin-bottom: 3px;
+        }
+
+        .driver-info p {
+            font-size: 13px;
+            color: #555;
+        }
+
+        /* Diseño tipo Patente Chilena */
+        .plate {
+            background-color: #ffffff;
+            border: 3px solid #1c1e21;
+            border-radius: 6px;
+            padding: 6px 12px;
+            text-align: center;
+            min-width: 110px;
+        }
+
+        .plate-text {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #1c1e21;
+        }
+
+        .plate-country {
+            font-size: 8px;
+            font-weight: 700;
+            color: #555;
+            letter-spacing: 1px;
+        }
+
+        /* Lista de botones */
+        .buttons-container {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .doc-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #ffffff;
+            border: 2px solid #0b5d3b;
+            color: #0b5d3b;
+            text-decoration: none;
+            padding: 16px 18px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .doc-btn:active {
+            background-color: #e6f2ec;
+            transform: scale(0.98);
+        }
+
+        .doc-btn .left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .doc-btn .icon {
+            font-size: 22px;
+        }
+
+        .doc-btn .status {
+            font-size: 12px;
+            background-color: #e6f2ec;
+            color: #0b5d3b;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+        }
+
+        /* Botón destacado de emergencia */
+        .emergency-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: #d93025;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        .emergency-btn:active {
+            background-color: #b5241c;
+        }
+
+        /* Pie de página legal */
+        .footer {
+            text-align: center;
+            padding: 15px 20px 20px;
+            font-size: 11px;
+            color: #65676b;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Encabezado -->
+        <div class="header">
+            <h1>DOCUMENTACIÓN VEHICULAR</h1>
+            <p>Acceso Rápido para Fiscalización</p>
+        </div>
+
+        <!-- Datos del Conductor y Patente (EDITAR AQUÍ) -->
+        <div class="info-box">
+            <div class="driver-info">
+                <h2>Juan Pérez González</h2>
+                <p>RUT: 12.345.678-9</p>
+                <p>Auto: Toyota Yaris - Gris</p>
+            </div>
+            <div class="plate">
+                <div class="plate-text">ABCD·12</div>
+                <div class="plate-country">CHILE</div>
+            </div>
+        </div>
+
+        <!-- Botones de Documentos (PEGAR AQUÍ LOS ENLACES A LOS PDF) -->
+        <div class="buttons-container">
+            
+            <a href="REEMPLAZAR_CON_LINK_PERMISO" target="_blank" class="doc-btn">
+                <div class="left">
+                    <span class="icon">📄</span>
+                    <span>Permiso de Circulación</span>
+                </div>
+                <span class="status">VER PDF</span>
+            </a>
+
+            <a href="REEMPLAZAR_CON_LINK_SOAP" target="_blank" class="doc-btn">
+                <div class="left">
+                    <span class="icon">🛡️</span>
+                    <span>SOAP (Seguro Obligatorio)</span>
+                </div>
+                <span class="status">VER PDF</span>
+            </a>
+
+            <a href="REEMPLAZAR_CON_LINK_REVISION" target="_blank" class="doc-btn">
+                <div class="left">
+                    <span class="icon">🔧</span>
+                    <span>Revisión Técnica y Gases</span>
+                </div>
+                <span class="status">VER PDF</span>
+            </a>
+
+            <a href="REEMPLAZAR_CON_LINK_PADRON" target="_blank" class="doc-btn">
+                <div class="left">
+                    <span class="icon">🚗</span>
+                    <span>Padrón / Inscripción</span>
+                </div>
+                <span class="status">VER PDF</span>
+            </a>
+
+            <a href="REEMPLAZAR_CON_LINK_LICENCIA" target="_blank" class="doc-btn">
+                <div class="left">
+                    <span class="icon">🪪</span>
+                    <span>Licencia de Conducir</span>
+                </div>
+                <span class="status">VER PDF</span>
+            </a>
+
+            <!-- Botón de Emergencia (EDITAR EL NÚMERO) -->
+            <a href="tel:+56912345678" class="emergency-btn">
+                <span>🚨 Llamar Contacto de Emergencia</span>
+            </a>
+
+        </div>
+
+        <!-- Aviso Legal -->
+        <div class="footer">
+            <p><strong>Nota:</strong> Esta interfaz facilita la visualización de los documentos digitales originales. El porte de documentos físicos u oficiales vigentes se rige por la Ley de Tránsito.</p>
+            <p style="margin-top: 6px;">Última actualización: Diciembre 2026</p>
+        </div>
+    </div>
+
+</body>
+</html>
